@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ถึง... ศิวะพงษ์ 💌🎀</title>
+    <!-- โหลด Tailwind CSS สำหรับจัด Layout แบบ Responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ Mali และ Itim สำหรับสไตล์ภาษาไทยน่ารักๆ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* ตั้งค่าฟอนต์หลักและพื้นหลังลายจุดสีชมพูพาสเทล */
+        body {
+            font-family: 'Mali', 'Itim', cursive, sans-serif;
+            background-color: #ffe6f0;
+            background-image:
+                radial-gradient(#ffb3d1 20%, transparent 20%),
+                radial-gradient(#ffffff 20%, transparent 20%);
+            background-position: 0 0, 25px 25px;
+            background-size: 50px 50px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* แอนิเมชันลอยขึ้นของหัวใจและโบว์พื้นหลัง */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-15vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* แอนิเมชันเด้งดึ๋งน่ารัก */
+        @keyframes bounceGentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* แอนิเมชันกระพริบตาคิตตี้ */
+        @keyframes blinkEyes {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.1); }
+        }
+
+        /* แอนิเมชันเอียงคอคิตตี้ */
+        @keyframes tiltHead {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        /* แอนิเมชันหัวใจเต้น */
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.15); }
+            45% { transform: scale(0.95); }
+            65% { transform: scale(1.1); }
+        }
+
+        /* แอนิเมชันการ์ดเด้งขึ้นมาตอนเปิดซองหรือเปลี่ยนหน้า */
+        @keyframes cardPopUp {
+            0% {
+                opacity: 0;
+                transform: translateY(45px) scale(0.88);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card-appear {
+            animation: cardPopUp 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear infinite;
+        }
+
+        .kitty-head-anim {
+            transform-origin: center bottom;
+            animation: tiltHead 3s ease-in-out infinite;
+        }
+
+        .kitty-eye {
+            transform-origin: center;
+            animation: blinkEyes 4s infinite;
+        }
+
+        .heart-beat {
+            animation: heartBeat 1.5s infinite;
+        }
+
+        .bounce-gentle {
+            animation: bounceGentle 2.5s ease-in-out infinite;
+        }
+
+        /* สไตล์ซองจดหมายสีชมพูธีมคิตตี้ */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+
+        .envelope-body {
+            background: linear-gradient(145deg, #ffc2d1 0%, #ff8fab 100%);
+            border: 4px solid #ff4d6d;
+            box-shadow: 0 18px 35px rgba(255, 77, 109, 0.28);
+        }
+
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+            clip-path: polygon(0 0, 100% 0, 50% 62%);
+            background: linear-gradient(180deg, #ff758f 0%, #ff4d6d 100%);
+        }
+
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+
+        .envelope-letter-preview {
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s;
+        }
+
+        .envelope-open .envelope-letter-preview {
+            transform: translateY(-65px);
+        }
+
+        /* ปุ่ม 3D น่ารัก */
+        .btn-kitty-yes {
+            background: linear-gradient(180deg, #ff5c8a 0%, #ff2a6d 100%);
+            box-shadow: 0 6px 0 #c9184a, 0 10px 20px rgba(255, 42, 109, 0.35);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .btn-kitty-yes:hover {
+            filter: brightness(1.06);
+        }
+
+        .btn-kitty-yes:active {
+            transform: translateY(4px) scale(var(--btn-scale, 1)) !important;
+            box-shadow: 0 2px 0 #c9184a, 0 5px 10px rgba(255, 42, 109, 0.3);
+        }
+
+        .btn-kitty-no {
+            background: linear-gradient(180deg, #ffffff 0%, #f8edeb 100%);
+            box-shadow: 0 5px 0 #e5989b, 0 8px 15px rgba(0, 0, 0, 0.08);
+            transition: left 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s ease;
+        }
+
+        /* การ์ดจดหมายรัก */
+        .love-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border: 4px solid #ff8fab;
+            box-shadow:
+                0 15px 35px rgba(255, 117, 143, 0.25),
+                inset 0 0 0 6px #fff0f5;
+        }
+
+        /* แคนวาสสำหรับพลุหัวใจ โบว์ และดอกไม้ */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full flex flex-col items-center justify-center p-4 pt-16 pb-10 relative">
+
+    <!-- แคนวาสสำหรับพลุหัวใจ โบว์ และดอกไม้ -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- อนุภาคหัวใจและโบว์ลอยในพื้นหลัง -->
+    <div id="bgParticles" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- แถบควบคุมเพลงและเสียงมุมขวาบน -->
+    <header class="fixed top-3 right-3 z-40 flex flex-col items-end gap-1.5 max-w-[92vw]">
+        <div class="flex items-center gap-2">
+            <!-- ปุ่มเล่น/หยุดเพลง -->
+            <button id="musicPlayBtn" type="button" onclick="toggleMusicPlayback()"
+                class="bg-white/95 hover:bg-pink-50 text-pink-600 border-2 border-pink-300 rounded-full px-3.5 py-2 shadow-md transition-transform active:scale-95 flex items-center gap-2 text-xs sm:text-sm font-bold cursor-pointer">
+                <span id="musicPlayIcon" class="text-base">▶️</span>
+                <span id="musicPlayLabel" class="truncate max-w-[170px] sm:max-w-[230px]">เล่นเพลง (รอเปิดซอง)</span>
+            </button>
+
+            <!-- ปุ่มเปิด/ปิดเสียง -->
+            <button id="muteToggleBtn" type="button" onclick="toggleMuteAudio()" aria-label="เปิดหรือปิดเสียง"
+                class="bg-white/95 hover:bg-pink-50 text-pink-500 border-2 border-pink-300 rounded-full p-2.5 shadow-md transition-transform active:scale-90 flex items-center justify-center text-sm font-bold cursor-pointer">
+                <span id="muteToggleIcon" class="text-base">🔊</span>
+            </button>
+
+            <!-- ปุ่มคำแนะนำไฟล์เสียงบน GitHub Pages -->
+            <button id="audioGuideBtn" type="button" onclick="toggleAudioGuide()" aria-label="คำแนะนำไฟล์เสียง"
+                class="bg-white/95 hover:bg-pink-50 text-pink-500 border-2 border-pink-300 rounded-full p-2.5 shadow-md transition-transform active:scale-90 flex items-center justify-center text-sm font-bold cursor-pointer">
+                <span>ℹ️</span>
+            </button>
+        </div>
+
+        <!-- กล่องข้อความแจ้งเตือน/คำแนะนำไฟล์เสียง (ไม่มี alert/confirm) -->
+        <div id="audioNoticeBanner" class="hidden bg-white/95 border-2 border-pink-300 text-pink-700 rounded-2xl p-3 shadow-lg text-xs leading-relaxed max-w-xs text-left">
+            <div class="flex items-start justify-between gap-2">
+                <p id="audioNoticeText" class="font-medium">
+                    เมื่อเปิดบน <strong>GitHub Pages</strong> ให้วางไฟล์เสียง MP3 ชื่อ <code class="bg-pink-100 px-1 rounded">ILLSLICK Best Thing FIXTAPE 4 Lyrics.mp3</code> หรือ <code class="bg-pink-100 px-1 rounded">song.mp3</code> ไว้โฟลเดอร์เดียวกับ <code class="bg-pink-100 px-1 rounded">index.html</code> เพื่อให้เสียงเพลงท่อนที่ส่งมาดังออกทันทีค่ะ 🎶
+                </p>
+                <button type="button" onclick="toggleAudioGuide(false)" class="text-pink-400 hover:text-pink-600 font-bold px-1 cursor-pointer">✕</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- แท็กเสียง MP3 หลัก (ไม่ใช้ YouTube iframe) -->
+    <audio id="bgAudioPlayer" preload="auto" loop></audio>
+
+    <!-- ================= 1. หน้าแรก: ซองจดหมายสีชมพูติดโบว์คิตตี้ ================= -->
+    <section id="envelopeScreen" class="relative z-20 w-full max-w-sm mx-auto text-center transition-all duration-500">
+        <div class="mb-5 bounce-gentle">
+            <span class="inline-block bg-white/95 text-pink-600 font-bold text-sm sm:text-base px-5 py-2 rounded-full border-2 border-pink-300 shadow-sm">
+                🎀 มีจดหมายน่ารักๆ ส่งถึงเธอนะ 🎀
+            </span>
+        </div>
+
+        <div id="envelopeBox" onclick="openEnvelope()"
+            class="envelope-wrapper cursor-pointer group mx-auto w-full max-w-[330px] sm:max-w-[360px] pt-8">
+            <div class="envelope-body relative w-full h-56 sm:h-60 rounded-3xl flex flex-col items-center justify-end p-5 transition-transform duration-300 group-hover:scale-[1.02]">
+
+                <!-- กระดาษจดหมายด้านใน -->
+                <div class="envelope-letter-preview absolute top-4 left-4 right-4 h-44 bg-white rounded-2xl border-2 border-pink-200 shadow-inner flex flex-col items-center justify-start pt-4 px-3 z-10">
+                    <span class="text-xs text-pink-400 font-bold">💌 ข้อความถึงศิวะพงษ์...</span>
+                    <div class="w-3/4 h-2 bg-pink-100 rounded-full mt-2"></div>
+                    <div class="w-1/2 h-2 bg-pink-100 rounded-full mt-1.5"></div>
+                </div>
+
+                <!-- รอยพับซองจดหมาย -->
+                <div class="absolute inset-0 rounded-[1.3rem] overflow-hidden pointer-events-none z-20">
+                    <div class="absolute inset-0 bg-[#ffb3c6]/90" style="clip-path: polygon(0 0, 52% 55%, 0 100%);"></div>
+                    <div class="absolute inset-0 bg-[#ffb3c6]/90" style="clip-path: polygon(100% 0, 48% 55%, 100% 100%);"></div>
+                    <div class="absolute inset-0 bg-[#ffccd5]" style="clip-path: polygon(0 100%, 50% 48%, 100% 100%); border-top: 2px solid #ff8fab;"></div>
+                </div>
+
+                <!-- ฝาซองด้านบน -->
+                <div class="envelope-flap absolute inset-0 rounded-t-[1.3rem] z-30 pointer-events-none"></div>
+
+                <!-- โบว์คิตตี้ผนึกซอง -->
+                <div id="envelopeSeal" class="absolute top-[36%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 transition-all duration-300 group-hover:scale-110">
+                    <svg width="78" height="52" viewBox="0 0 120 75" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-md">
+                        <path d="M52 36C35 12 8 14 10 38C12 62 38 60 52 42Z" fill="#FF2A6D" stroke="#2B2D42" stroke-width="5" stroke-linejoin="round"/>
+                        <path d="M44 37C35 26 22 28 23 38C24 48 36 47 44 40Z" fill="#FF758F"/>
+                        <path d="M68 36C85 12 112 14 110 38C108 62 82 60 68 42Z" fill="#FF2A6D" stroke="#2B2D42" stroke-width="5" stroke-linejoin="round"/>
+                        <path d="M76 37C85 26 98 28 97 38C96 48 84 47 76 40Z" fill="#FF758F"/>
+                        <rect x="47" y="25" width="26" height="26" rx="12" fill="#FF2A6D" stroke="#2B2D42" stroke-width="5"/>
+                        <circle cx="56" cy="33" r="3" fill="#FFB3C6"/>
+                    </svg>
+                </div>
+
+                <!-- ป้ายจ่าหน้าซองถึง ศิวะพงษ์ -->
+                <div class="relative z-30 bg-white/95 border-2 border-pink-400 rounded-2xl px-5 py-2.5 shadow-sm w-full">
+                    <p class="text-xs text-pink-400 font-semibold mb-0.5">จ่าหน้าซอง</p>
+                    <h1 class="text-xl sm:text-2xl font-bold text-pink-600 tracking-wide">
+                        ถึง... ศิวะพงษ์ 💌
+                    </h1>
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <button type="button"
+                    class="btn-kitty-yes text-white font-bold text-base sm:text-lg px-7 py-3 rounded-full inline-flex items-center gap-2 cursor-pointer">
+                    <span>กดเปิดซองจดหมาย</span>
+                    <span class="heart-beat">💖</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 2. หน้าที่สอง: หน้าคำถามขอเลื่อนสถานะ ================= -->
+    <main id="proposalScreen" class="hidden relative z-10 w-full max-w-md mx-auto">
+        <!-- โบว์คิตตี้ด้านบนการ์ด -->
+        <div class="flex justify-center -mb-7 relative z-20 bounce-gentle">
+            <svg width="110" height="70" viewBox="0 0 120 75" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-md">
+                <path d="M52 36C35 12 8 14 10 38C12 62 38 60 52 42Z" fill="#FF2A6D" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M44 37C35 26 22 28 23 38C24 48 36 47 44 40Z" fill="#FF758F"/>
+                <path d="M68 36C85 12 112 14 110 38C108 62 82 60 68 42Z" fill="#FF2A6D" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M76 37C85 26 98 28 97 38C96 48 84 47 76 40Z" fill="#FF758F"/>
+                <rect x="47" y="25" width="26" height="26" rx="12" fill="#FF2A6D" stroke="#2B2D42" stroke-width="4"/>
+                <circle cx="56" cy="33" r="3" fill="#FFB3C6"/>
+            </svg>
+        </div>
+
+        <div class="love-card rounded-[2.2rem] pt-10 pb-8 px-5 sm:px-8 text-center relative">
+            <div class="absolute top-3 left-4 text-pink-300 text-lg select-none">✿</div>
+            <div class="absolute top-3 right-4 text-pink-300 text-lg select-none">✿</div>
+
+            <!-- ภาพคิตตี้ขยับน่ารัก -->
+            <div class="w-36 h-28 sm:w-40 sm:h-32 mx-auto mb-2 relative">
+                <svg viewBox="0 0 220 175" class="w-full h-full kitty-head-anim drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M45 65 L35 22 C34 16 41 13 46 17 L82 42 Z" fill="#FFFFFF" stroke="#2B2D42" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M175 65 L185 22 C186 16 179 13 174 17 L138 42 Z" fill="#FFFFFF" stroke="#2B2D42" stroke-width="5" stroke-linejoin="round"/>
+                    <ellipse cx="110" cy="102" rx="78" ry="60" fill="#FFFFFF" stroke="#2B2D42" stroke-width="5"/>
+                    <ellipse cx="58" cy="116" rx="13" ry="8" fill="#FFB3C6" opacity="0.85"/>
+                    <ellipse cx="162" cy="116" rx="13" ry="8" fill="#FFB3C6" opacity="0.85"/>
+                    <ellipse cx="73" cy="104" rx="6.5" ry="9" fill="#2B2D42" class="kitty-eye"/>
+                    <circle cx="71" cy="100" r="2" fill="#FFFFFF"/>
+                    <ellipse cx="147" cy="104" rx="6.5" ry="9" fill="#2B2D42" class="kitty-eye"/>
+                    <circle cx="145" cy="100" r="2" fill="#FFFFFF"/>
+                    <ellipse cx="110" cy="115" rx="8" ry="5.5" fill="#FFD166" stroke="#2B2D42" stroke-width="3.5"/>
+                    <path d="M44 96 Q24 92 14 95" stroke="#2B2D42" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M42 110 Q22 110 12 114" stroke="#2B2D42" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M47 124 Q28 128 18 134" stroke="#2B2D42" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M176 96 Q196 92 206 95" stroke="#2B2D42" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M178 110 Q198 110 208 114" stroke="#2B2D42" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M173 124 Q192 128 202 134" stroke="#2B2D42" stroke-width="4.5" stroke-linecap="round"/>
+                    <g transform="translate(132, 20) rotate(22)">
+                        <path d="M26 20 C12 4 0 8 2 22 C4 36 16 34 26 24 Z" fill="#FF2A6D" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M38 20 C52 4 64 8 62 22 C60 36 48 34 38 24 Z" fill="#FF2A6D" stroke="#2B2D42" stroke-width="4" stroke-linejoin="round"/>
+                        <circle cx="32" cy="22" r="9" fill="#FF2A6D" stroke="#2B2D42" stroke-width="4"/>
+                        <circle cx="29" cy="19" r="2.5" fill="#FFCCD5"/>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="inline-block bg-pink-100 text-pink-600 text-xs sm:text-sm font-bold px-4 py-1 rounded-full border border-pink-300 mb-3">
+                💌 ถึง... ศิวะพงษ์
+            </div>
+
+            <!-- ข้อความหลักตามที่กำหนด -->
+            <p class="text-pink-600 font-bold text-base sm:text-lg leading-relaxed mb-4 px-1">
+                ไม่ได้ขอเริ่มต้นใหม่ แค่อยากเลื่อนสถานะกลับมาเป็นแฟนคนเดิมของศิวะพงษ์เหมือนเดิม เป็นเรามารักกันและทำให้มันดีกว่าเดิมด้วยกันนะ 💕
+            </p>
+
+            <!-- กล่องคำอ้อนขี้อ้อน -->
+            <div id="pleadBox" class="min-h-[2.5rem] mb-5 flex items-center justify-center">
+                <span id="pleadMessage" class="text-xs sm:text-sm text-rose-500 font-semibold bg-rose-50 px-3.5 py-1.5 rounded-xl border border-rose-200 transition-transform duration-200">
+                    ✨ เลื่อนสถานะกลับมาเป็นแฟนกันเถอะน้าคนดี ✨
+                </span>
+            </div>
+
+            <!-- โซนปุ่มตกลงและปุ่มปฏิเสธ -->
+            <div class="flex flex-wrap items-center justify-center gap-4 min-h-[78px] relative">
+                <button id="yesBtn" type="button" onclick="handleAccept()"
+                    style="--btn-scale: 1; transform: scale(1);"
+                    class="btn-kitty-yes text-white font-bold text-base sm:text-lg px-6 py-3.5 rounded-full cursor-pointer z-20 flex items-center gap-2">
+                    <span>ตกลง เป็นแฟนกันเหมือนเดิม</span>
+                    <span class="text-xl heart-beat">💖</span>
+                </button>
+
+                <button id="noBtn" type="button"
+                    class="btn-kitty-no text-pink-500 border-2 border-pink-300 font-bold text-sm sm:text-base px-5 py-3 rounded-full cursor-pointer z-30">
+                    ยังไม่ตกลง 😝
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= 3. หน้าสุดท้าย: ฉลองและวันครบรอบเดิม 2 เมษายน 2569 ================= -->
+    <section id="celebrationScreen" class="hidden relative z-20 w-full max-w-md mx-auto text-center px-2">
+        <div class="love-card rounded-[2.5rem] p-7 sm:p-9 relative overflow-hidden">
+            <div class="absolute -top-12 -left-12 w-36 h-36 bg-pink-200 rounded-full opacity-40 blur-xl"></div>
+            <div class="absolute -bottom-12 -right-12 w-36 h-36 bg-rose-200 rounded-full opacity-40 blur-xl"></div>
+
+            <!-- ภาพคิตตี้กอดหัวใจ -->
+            <div class="w-44 h-40 sm:w-48 sm:h-44 mx-auto mb-2 relative bounce-gentle">
+                <svg viewBox="0 0 240 210" class="w-full h-full drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M35 45 C35 38 25 38 25 45 C25 52 35 58 35 58 C35 58 45 52 45 45 C45 38 35 38 35 45 Z" fill="#FF4D6D" class="heart-beat"/>
+                    <path d="M205 40 C205 33 195 33 195 40 C195 47 205 53 205 53 C205 53 215 47 215 40 C215 33 205 33 205 40 Z" fill="#FF758F" class="heart-beat"/>
+                    <path d="M58 65 L48 24 C47 18 54 15 59 19 L92 43 Z" fill="#FFFFFF" stroke="#2B2D42" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M182 65 L192 24 C193 18 186 15 181 19 L148 43 Z" fill="#FFFFFF" stroke="#2B2D42" stroke-width="5" stroke-linejoin="round"/>
+                    <ellipse cx="120" cy="96" rx="72" ry="54" fill="#FFFFFF" stroke="#2B2D42" stroke-width="5"/>
+                    <ellipse cx="72" cy="108" rx="14" ry="9" fill="#FF8FA3" opacity="0.85"/>
+                    <ellipse cx="168" cy="108" rx="14" ry="9" fill="#FF8FA3" opacity="0.85"/>
+                    <path d="M76 96 Q86 84 96 96" fill="none" stroke="#2B2D42" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M144 96 Q154 84 164 96" fill="none" stroke="#2B2D42" stroke-width="5" stroke-linecap="round"/>
+                    <ellipse cx="120" cy="106" rx="7.5" ry="5" fill="#FFD166" stroke="#2B2D42" stroke-width="3.5"/>
+                    <path d="M56 90 L32 87" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M54 103 L30 105" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M184 90 L208 87" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M186 103 L210 105" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
+                    <g transform="translate(140, 18) rotate(22)">
+                        <path d="M24 18 C11 3 0 7 2 20 C4 33 15 31 24 22 Z" fill="#FF2A6D" stroke="#2B2D42" stroke-width="4"/>
+                        <path d="M36 18 C49 3 60 7 58 20 C56 33 45 31 36 22 Z" fill="#FF2A6D" stroke="#2B2D42" stroke-width="4"/>
+                        <circle cx="30" cy="20" r="8.5" fill="#FF2A6D" stroke="#2B2D42" stroke-width="4"/>
+                    </g>
+                    <g class="heart-beat" style="transform-origin: 120px 160px;">
+                        <path d="M120 198 C120 198 72 168 72 138 C72 122 85 112 98 112 C108 112 116 118 120 125 C124 118 132 112 142 112 C155 112 168 122 168 138 C168 168 120 198 120 198 Z"
+                            fill="#FF2A6D" stroke="#2B2D42" stroke-width="4.5" stroke-linejoin="round"/>
+                        <path d="M88 132 C88 125 94 121 100 122" stroke="#FFB3C6" stroke-width="4" stroke-linecap="round"/>
+                    </g>
+                    <ellipse cx="78" cy="152" rx="14" ry="11" transform="rotate(-20 78 152)" fill="#FFFFFF" stroke="#2B2D42" stroke-width="4.5"/>
+                    <ellipse cx="162" cy="152" rx="14" ry="11" transform="rotate(20 162 152)" fill="#FFFFFF" stroke="#2B2D42" stroke-width="4.5"/>
+                </svg>
+            </div>
+
+            <div class="inline-block bg-rose-500 text-white text-xs sm:text-sm font-bold px-4 py-1 rounded-full mb-3 shadow-sm">
+                🎉 เลื่อนสถานะกลับมาเป็นแฟนกันเหมือนเดิมแล้ว 🎉
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-bold text-pink-600 mb-3 leading-snug">
+                น่ารักที่สุดเลย ศิวะพงษ์ 🥰🎀
+            </h2>
+
+            <p class="text-gray-700 text-sm sm:text-base leading-relaxed mb-4 bg-pink-50/90 p-4 rounded-2xl border-2 border-pink-200">
+                เป็นแฟนคนเดิมของศิวะพงษ์เหมือนเดิมแล้วนะ<br>
+                <span class="text-pink-600 font-bold text-base sm:text-lg block mt-1">
+                    มารักกันและทำให้มันดีกว่าเดิมด้วยกันนะ 💕
+                </span>
+            </p>
+
+            <!-- ล็อกวันครบรอบเดิม 2 เมษายน 2569 และคำนวณวันต่อเนื่อง -->
+            <div class="text-xs sm:text-sm text-pink-600 font-semibold mb-5 bg-white/95 py-3.5 px-4 rounded-2xl border-2 border-pink-300 shadow-sm">
+                <div class="text-pink-500 font-bold mb-1">💖 วันครบรอบเดิม (ไม่นับวันใหม่เป็นวันแรก)</div>
+                <div class="text-base sm:text-lg text-rose-600 font-bold">2 เมษายน 2569</div>
+                <div id="daysTogetherBadge" class="mt-2 inline-block bg-pink-100 text-pink-700 text-xs font-bold px-3.5 py-1 rounded-full">
+                    กำลังคำนวณจำนวนวันต่อเนื่อง... 🥰
+                </div>
+            </div>
+
+            <button type="button" onclick="burstMoreLove()"
+                class="btn-kitty-yes text-white font-bold text-sm sm:text-base px-6 py-3 rounded-full inline-flex items-center gap-2 cursor-pointer">
+                <span>โปรยหัวใจ โบว์ และดอกไม้เพิ่ม</span>
+                <span>🎀🌸💖</span>
+            </button>
+        </div>
+    </section>
+
+    <script>
+        /* =====================================================================
+           1. ระบบเล่นเสียงเพลง MP3 และเสียงเอฟเฟกต์ Web Audio API
+              - รองรับไฟล์ 'ILLSLICK Best Thing FIXTAPE 4 Lyrics.mp3' และสำรอง 'song.mp3'
+              - เล่นอัตโนมัติทันทีเมื่อกดเปิดซองจดหมาย (ปลดล็อกเสียงในจังหวะคลิก)
+              - มีเสียงสังเคราะห์น่ารักๆ สำรองเมื่อยังไม่พบไฟล์ MP3 เพื่อให้เสียงออกได้ทันที
+           ===================================================================== */
+        const AUDIO_CANDIDATES = [
+            './ILLSLICK Best Thing FIXTAPE 4 Lyrics.mp3',
+            './song.mp3'
+        ];
+
+        const bgAudio = document.getElementById('bgAudioPlayer');
+        const musicPlayBtn = document.getElementById('musicPlayBtn');
+        const musicPlayIcon = document.getElementById('musicPlayIcon');
+        const musicPlayLabel = document.getElementById('musicPlayLabel');
+        const muteToggleIcon = document.getElementById('muteToggleIcon');
+        const audioNoticeBanner = document.getElementById('audioNoticeBanner');
+        const audioNoticeText = document.getElementById('audioNoticeText');
+
+        let candidateIndex = 0;
+        let hasMp3Source = false;
+        let isAudioMuted = false;
+        let synthLoopTimer = null;
+        let synthStep = 0;
+        let audioCtx = null;
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioCtx();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        // โหลดไฟล์เสียงตามลำดับที่กำหนดโดยไม่ใช้ YouTube iframe
+        function loadCandidateAudio(index) {
+            if (index >= AUDIO_CANDIDATES.length) {
+                hasMp3Source = false;
+                return;
+            }
+            const src = AUDIO_CANDIDATES[index];
+            bgAudio.src = encodeURI(src);
+            bgAudio.load();
+        }
+
+        bgAudio.addEventListener('canplaythrough', () => {
+            hasMp3Source = true;
+            stopSynthMelody();
+            if (!musicPlayLabel.textContent.includes('กำลังเล่น')) {
+                musicPlayLabel.textContent = 'พร้อมเล่นเพลง MP3';
+            }
+        });
+
+        bgAudio.addEventListener('error', () => {
+            candidateIndex++;
+            if (candidateIndex < AUDIO_CANDIDATES.length) {
+                loadCandidateAudio(candidateIndex);
+            } else {
+                hasMp3Source = false;
+            }
+        });
+
+        // ทำนองเพลงหวานน่ารักสำรองเมื่อเปิดในพรีวิวหรือยังไม่ได้วางไฟล์ MP3 คู่กับ index.html
+        const sweetMelodyNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 698.46, 659.25];
+        function startSynthMelody() {
+            if (isAudioMuted) return;
+            stopSynthMelody();
+            try {
+                const ctx = ensureAudioContext();
+                synthStep = 0;
+                const playStep = () => {
+                    if (isAudioMuted || hasMp3Source) return;
+                    const freq = sweetMelodyNotes[synthStep % sweetMelodyNotes.length];
+                    synthStep++;
+                    const now = ctx.currentTime;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                };
+                playStep();
+                synthLoopTimer = setInterval(playStep, 480);
+            } catch (e) {}
+        }
+
+        function stopSynthMelody() {
+            if (synthLoopTimer) {
+                clearInterval(synthLoopTimer);
+                synthLoopTimer = null;
+            }
+        }
+
+        // เริ่มเล่นเพลงอัตโนมัติทันทีเมื่อกดเปิดซองจดหมาย
+        function triggerMusicOnEnvelopeOpen() {
+            ensureAudioContext();
+            bgAudio.muted = isAudioMuted;
+
+            const tryMp3 = () => {
+                if (!bgAudio.src) {
+                    loadCandidateAudio(0);
+                }
+                const playPromise = bgAudio.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        hasMp3Source = true;
+                        stopSynthMelody();
+                        musicPlayIcon.textContent = '⏸️';
+                        musicPlayLabel.textContent = 'กำลังเล่นเพลง (หยุด)';
+                    }).catch(() => {
+                        hasMp3Source = false;
+                        startSynthMelody();
+                        musicPlayIcon.textContent = '⏸️';
+                        musicPlayLabel.textContent = 'กำลังเล่นทำนอง (หยุด)';
+                        audioNoticeText.innerHTML = 'ไม่พบไฟล์ MP3 ในโฟลเดอร์นี้ตอนนี้ จึงเปิดทำนองหวานสำรองให้ก่อนค่ะ หากอัปโหลดขึ้น <strong>GitHub Pages</strong> ให้วาง <code class="bg-pink-100 px-1 rounded">ILLSLICK Best Thing FIXTAPE 4 Lyrics.mp3</code> หรือ <code class="bg-pink-100 px-1 rounded">song.mp3</code> คู่กับ <code class="bg-pink-100 px-1 rounded">index.html</code> ค่ะ 🎶';
+                        audioNoticeBanner.classList.remove('hidden');
+                    });
+                }
+            };
+
+            tryMp3();
+        }
+
+        // ปุ่มเล่น/หยุดเพลงที่มุมขวาบน
+        function toggleMusicPlayback() {
+            ensureAudioContext();
+            const isPlayingMp3 = hasMp3Source && !bgAudio.paused;
+            const isPlayingSynth = !hasMp3Source && synthLoopTimer !== null;
+
+            if (isPlayingMp3) {
+                bgAudio.pause();
+                musicPlayIcon.textContent = '▶️';
+                musicPlayLabel.textContent = 'เล่นเพลงต่อ';
+            } else if (isPlayingSynth) {
+                stopSynthMelody();
+                musicPlayIcon.textContent = '▶️';
+                musicPlayLabel.textContent = 'เล่นเพลงต่อ';
+            } else {
+                triggerMusicOnEnvelopeOpen();
+            }
+        }
+
+        // ปุ่มเปิด/ปิดเสียง (Mute / Unmute)
+        function toggleMuteAudio() {
+            isAudioMuted = !isAudioMuted;
+            bgAudio.muted = isAudioMuted;
+            muteToggleIcon.textContent = isAudioMuted ? '🔇' : '🔊';
+
+            if (isAudioMuted) {
+                stopSynthMelody();
+            } else {
+                ensureAudioContext();
+                if (hasMp3Source && bgAudio.paused) {
+                    bgAudio.play().catch(() => {});
+                } else if (!hasMp3Source && !synthLoopTimer) {
+                    startSynthMelody();
+                }
+            }
+        }
+
+        // แสดง/ซ่อนคำแนะนำไฟล์เสียงบน GitHub Pages
+        function toggleAudioGuide(forceState) {
+            if (typeof forceState === 'boolean') {
+                audioNoticeBanner.classList.toggle('hidden', !forceState);
+            } else {
+                audioNoticeBanner.classList.toggle('hidden');
+            }
+        }
+
+        // เสียงเอฟเฟกต์น่ารักๆ ด้วย Web Audio API
+        function playToneEffect(freqs, durations, type = 'sine', vol = 0.16) {
+            if (isAudioMuted) return;
+            try {
+                const ctx = ensureAudioContext();
+                let offset = 0;
+                freqs.forEach((f, idx) => {
+                    const dur = durations[idx] || 0.15;
+                    const start = ctx.currentTime + offset;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(f, start);
+                    gain.gain.setValueAtTime(vol, start);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + dur);
+                    offset += dur * 0.85;
+                });
+            } catch (e) {}
+        }
+
+        /* =====================================================================
+           2. เปิดซองจดหมายหน้าแรก -> เล่นเพลงทันที & เปลี่ยนไปหน้าคำถาม
+           ===================================================================== */
+        let isEnvelopeOpened = false;
+
+        function openEnvelope() {
+            if (isEnvelopeOpened) return;
+            isEnvelopeOpened = true;
+
+            triggerMusicOnEnvelopeOpen();
+            playToneEffect([523.25, 659.25, 783.99, 1046.50], [0.1, 0.1, 0.1, 0.25], 'sine', 0.18);
+
+            const envelopeBox = document.getElementById('envelopeBox');
+            const envelopeSeal = document.getElementById('envelopeSeal');
+            const envelopeScreen = document.getElementById('envelopeScreen');
+            const proposalScreen = document.getElementById('proposalScreen');
+
+            envelopeBox.classList.add('envelope-open');
+            envelopeSeal.style.opacity = '0';
+            envelopeSeal.style.transform = 'translate(-50%, -50%) scale(0.5)';
+
+            setTimeout(() => {
+                envelopeScreen.style.opacity = '0';
+                envelopeScreen.style.transform = 'scale(0.92)';
+                setTimeout(() => {
+                    envelopeScreen.classList.add('hidden');
+                    proposalScreen.classList.remove('hidden');
+                    proposalScreen.classList.add('card-appear');
+                }, 280);
+            }, 720);
+        }
+
+        /* =====================================================================
+           3. เอฟเฟกต์หัวใจ โบว์ และดอกไม้ลอยในพื้นหลัง
+           ===================================================================== */
+        function createBackgroundParticles() {
+            const container = document.getElementById('bgParticles');
+            const items = ['🎀', '💖', '🌸', '💕', '✿', '✨'];
+            for (let i = 0; i < 24; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-particle select-none';
+                el.textContent = items[Math.floor(Math.random() * items.length)];
+                el.style.fontSize = `${Math.random() * 18 + 14}px`;
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.animationDuration = `${Math.random() * 10 + 9}s`;
+                el.style.animationDelay = `-${Math.random() * 12}s`;
+                container.appendChild(el);
+            }
+        }
+
+        /* =====================================================================
+           4. ระบบปุ่มปฏิเสธวิ่งหนี & เปลี่ยนคำอ้อน & ขยายปุ่มตกลง
+           ===================================================================== */
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const pleadMessage = document.getElementById('pleadMessage');
+
+        const pleadTexts = [
+            "งื้อออ ศิวะพงษ์อย่าเพิ่งกดปุ่มนี้นะ 🥺",
+            "กลับมาเป็นแฟนคนเดิมของเค้าเถอะน้า 💖",
+            "คิตตี้ขอร้องเลยน้า มารักกันให้ดีกว่าเดิมนะ 🎀",
+            "กดปุ่มสีชมพูข้างๆ สิคนดี เค้าคิดถึงนะ 💕",
+            "วิ่งหนีแล้วน้า~ กดไม่โดนหรอก 😝",
+            "เลื่อนสถานะกลับมาเป็นแฟนกันเถอะ ศิวะพงษ์ 🥰"
+        ];
+
+        const noBtnLabels = [
+            "ไม่เอาอะ 😝",
+            "ยังไม่ตกลง 🥺",
+            "แบร่~ ตามไม่ทัน 🎀",
+            "กดปุ่มสีชมพูสิ 💖",
+            "งอนแล้วนะ 😿"
+        ];
+
+        let dodgeCount = 0;
+        let yesScale = 1;
+
+        function dodgeNoButton(e) {
+            if (e) e.preventDefault();
+            playToneEffect([440, 760], [0.09, 0.12], 'sine', 0.16);
+
+            pleadMessage.textContent = pleadTexts[dodgeCount % pleadTexts.length];
+            noBtn.textContent = noBtnLabels[dodgeCount % noBtnLabels.length];
+
+            dodgeCount++;
+            yesScale = Math.min(1 + dodgeCount * 0.12, 1.75);
+            yesBtn.style.setProperty('--btn-scale', yesScale);
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            if (noBtn.style.position !== 'fixed') {
+                const rect = noBtn.getBoundingClientRect();
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = `${rect.left}px`;
+                noBtn.style.top = `${rect.top}px`;
+            }
+
+            const pad = 20;
+            const topSafe = 68;
+            const bw = noBtn.offsetWidth || 120;
+            const bh = noBtn.offsetHeight || 46;
+            const maxX = Math.max(pad + 10, window.innerWidth - bw - pad);
+            const maxY = Math.max(topSafe + 10, window.innerHeight - bh - pad);
+
+            const nextX = Math.floor(Math.random() * (maxX - pad)) + pad;
+            const nextY = Math.floor(Math.random() * (maxY - topSafe)) + topSafe;
+
+            noBtn.style.left = `${nextX}px`;
+            noBtn.style.top = `${nextY}px`;
+        }
+
+        noBtn.addEventListener('mouseover', dodgeNoButton);
+        noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
+        noBtn.addEventListener('click', dodgeNoButton);
+
+        /* =====================================================================
+           5. พลุหัวใจ โบว์ และดอกไม้ (Canvas Confetti)
+           ===================================================================== */
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const burstEmojis = ['💖', '🎀', '🌸', '🌺', '🌷', '💕', '✨'];
+
+        function spawnConfettiBurst(count = 90) {
+            for (let i = 0; i < count; i++) {
+                confettiParticles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+                    y: canvas.height / 2 + (Math.random() - 0.5) * 80,
+                    vx: (Math.random() - 0.5) * 15,
+                    vy: (Math.random() - 1.2) * 14 - 3,
+                    gravity: 0.28 + Math.random() * 0.12,
+                    size: Math.random() * 18 + 16,
+                    emoji: burstEmojis[Math.floor(Math.random() * burstEmojis.length)],
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 8
+                });
+            }
+            if (!confettiAnimId) {
+                renderConfetti();
+            }
+        }
+
+        function renderConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                const p = confettiParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.vx *= 0.99;
+                p.rotation += p.rotationSpeed;
+
+                if (p.y > canvas.height + 40) {
+                    confettiParticles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.font = `${p.size}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(p.emoji, 0, 0);
+                ctx.restore();
+            }
+
+            if (confettiParticles.length > 0) {
+                confettiAnimId = requestAnimationFrame(renderConfetti);
+            } else {
+                confettiAnimId = null;
+            }
+        }
+
+        /* =====================================================================
+           6. คำนวณจำนวนวันต่อเนื่องจากวันครบรอบเดิม 2 เมษายน 2569 (ค.ศ. 2026)
+           ===================================================================== */
+        function updateAnniversaryCounter() {
+            const startDate = new Date(2026, 3, 2); // 2 เมษายน 2569 = 2026-04-02
+            const nowDate = new Date();
+
+            startDate.setHours(0, 0, 0, 0);
+            nowDate.setHours(0, 0, 0, 0);
+
+            const diffDays = Math.floor((nowDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
+            const badge = document.getElementById('daysTogetherBadge');
+
+            if (diffDays >= 0) {
+                badge.textContent = `คบกันต่อเนื่องมาแล้ว ${diffDays.toLocaleString('th-TH')} วัน (นับต่อจาก 2 เม.ย. 2569) 🥰`;
+            } else {
+                badge.textContent = `วันครบรอบเดิมคือวันที่ 2 เมษายน 2569 เสมอ 🥰`;
+            }
+        }
+
+        /* =====================================================================
+           7. กดปุ่มตกลง -> ไปหน้าฉลอง พร้อมพลุหัวใจ โบว์ และดอกไม้
+           ===================================================================== */
+        function handleAccept() {
+            playToneEffect([523.25, 659.25, 783.99, 1046.50, 880, 1046.50], [0.12, 0.12, 0.12, 0.16, 0.14, 0.3], 'sine', 0.18);
+            noBtn.style.display = 'none';
+
+            document.getElementById('proposalScreen').classList.add('hidden');
+            const celeb = document.getElementById('celebrationScreen');
+            celeb.classList.remove('hidden');
+            celeb.classList.add('card-appear');
+
+            updateAnniversaryCounter();
+            spawnConfettiBurst(110);
+            setTimeout(() => spawnConfettiBurst(75), 420);
+        }
+
+        function burstMoreLove() {
+            playToneEffect([659.25, 987.77], [0.1, 0.15], 'triangle', 0.16);
+            spawnConfettiBurst(80);
+        }
+
+        window.onload = function () {
+            createBackgroundParticles();
+            loadCandidateAudio(0);
+        };
+    </script>
+</body>
+</html>
