@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบทดสอบวัดความเป็นชายแทร้ ฉบับเพื่อนซี้ (15 ข้อ)</title>
+  <!-- โหลด Tailwind CSS สำหรับการจัด Layout และความสวยงาม -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- โหลดฟอนต์ภาษาไทย Prompt และ Sarabun จาก Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #0b1120;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(245, 158, 11, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(234, 88, 12, 0.14) 0px, transparent 50%);
+      color: #f8fafc;
+      scroll-behavior: smooth;
+    }
+
+    /* เอฟเฟกต์การ์ดตัวเลือกเมื่อกดเลือก */
+    .option-card {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-card:active {
+      transform: scale(0.985);
+    }
+
+    /* แอนิเมชันตอนแสดงผลลัพธ์ */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* แอนิเมชันสั่นเบาๆ เมื่อลืมตอบบางข้อ */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- แถบ Progress Bar ติดขอบจอด้านบน (Sticky Header) -->
+  <div class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 shadow-lg">
+    <div class="max-w-3xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between text-xs sm:text-sm font-semibold mb-1.5">
+        <span class="text-amber-400 flex items-center gap-1.5">
+          <span>🔥</span> ความคืบหน้าการวัดระดับ
+        </span>
+        <span id="progress-text" class="text-slate-200 bg-slate-800 px-2.5 py-0.5 rounded-full border border-slate-700">
+          ตอบแล้ว 0 / 15 ข้อ
+        </span>
+      </div>
+      <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden p-0.5">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-400 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- คอนเทนเนอร์หลัก -->
+  <main class="max-w-3xl w-full mx-auto px-4 py-8 sm:py-10 flex-grow">
+
+    <!-- ส่วนหัวของแบบทดสอบ (Header Card) -->
+    <header class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl mb-8 relative overflow-hidden">
+      <div class="absolute -right-8 -top-8 w-36 h-36 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-bold tracking-wide mb-3">
+        <span>⚡</span> CERTIFIED CHAI-THAE TEST 2026
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500 leading-tight mb-2">
+        แบบทดสอบวัดความเป็นชายแทร้ ฉบับเพื่อนซี้
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+        ตอบตามสัญชาตญาณดิบ ห้ามแอ๊บ ห้ามคิดนาน! กดเลือกให้ครบทั้ง 15 ข้อ แล้วดูซิว่าแก๊งเพื่อนจะยอมรับในความแทร้ของคุณระดับไหน
+      </p>
+
+      <!-- ช่องกรอกชื่อเล่น / ฉายา -->
+      <div class="bg-slate-950/60 border border-slate-700/80 rounded-2xl p-4">
+        <label for="player-name" class="block text-xs sm:text-sm font-semibold text-amber-400 mb-1.5">
+          🏷️ ชื่อเล่น / ฉายาในแก๊ง (ไม่บังคับ แต่ใส่แล้วการ์ดผลลัพธ์จะเท่ขึ้น!)
+        </label>
+        <input 
+          type="text" 
+          id="player-name" 
+          maxlength="30"
+          placeholder="เช่น บอย ท่าพระจันทร์, ต้น สายลุย, เต้ย ซอย 4..." 
+          class="w-full bg-slate-900 text-white placeholder-slate-500 border border-slate-700 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 rounded-xl px-4 py-3 text-sm sm:text-base outline-none transition"
+        >
+      </div>
+    </header>
+
+    <!-- พื้นที่แสดงรายการคำถามทั้ง 15 ข้อ (สร้างผ่าน JavaScript) -->
+    <section id="quiz-container" class="space-y-6">
+      <!-- คำถามจะถูกแทรกที่นี่ -->
+    </section>
+
+    <!-- กล่องแจ้งเตือนเมื่อกดส่งแล้วยังตอบไม่ครบ (แทนการใช้ alert) -->
+    <div id="validation-banner" class="hidden mt-6 bg-rose-500/15 border border-rose-500/50 text-rose-200 px-4 py-3.5 rounded-2xl flex items-center justify-between gap-3 shadow-lg">
+      <div class="flex items-center gap-2.5 text-sm sm:text-base">
+        <span class="text-xl">⚠️</span>
+        <span id="validation-message">ยังตอบไม่ครบทุกข้อนะเพื่อน! กำลังพาไปข้อที่ยังว่างอยู่...</span>
+      </div>
+    </div>
+
+    <!-- ปุ่มคำนวณผลลัพธ์ -->
+    <div class="mt-8 sm:mt-10 text-center">
+      <button 
+        id="submit-btn"
+        type="button"
+        class="w-full sm:w-auto min-w-[280px] bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-xl shadow-orange-600/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 mx-auto"
+      >
+        <span>📊 ดูผลลัพธ์และคะแนนรวม</span>
+      </button>
+      <p class="text-slate-500 text-xs mt-2.5">
+        * ระบบจะคำนวณคะแนนรวมและสรุปฉายาให้ทันทีเมื่อตอบครบ 15 ข้อ
+      </p>
+    </div>
+
+    <!-- ส่วนแสดงผลลัพธ์ (Result Card) - ซ่อนไว้ก่อนจนกว่าจะกดดูผลลัพธ์ -->
+    <section id="result-section" class="hidden mt-10 pt-4">
+      <div id="result-card" class="bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border-2 border-amber-400/70 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-amber-500/10 relative overflow-hidden">
+        <!-- แสงตกแต่งมุมการ์ด -->
+        <div class="absolute -top-16 -right-16 w-48 h-48 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-orange-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 text-center">
+          <div class="inline-block bg-slate-800/90 border border-slate-700 text-amber-300 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-4">
+            ใบรับรองผลคะแนนอย่างเป็นทางการ
+          </div>
+
+          <p id="result-player-title" class="text-slate-300 text-base sm:text-lg font-medium mb-1">
+            ผลคะแนนของ: <span class="text-white font-bold">ผู้ท้าชิงปริศนา</span>
+          </p>
+
+          <!-- คะแนนรวมและเปอร์เซ็นต์ -->
+          <div class="my-5 bg-slate-950/80 border border-slate-800 rounded-2xl py-5 px-4 max-w-md mx-auto">
+            <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1">คะแนนรวมทั้งหมด</div>
+            <div class="flex items-baseline justify-center gap-2">
+              <span id="result-score" class="text-5xl sm:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-500">0</span>
+              <span class="text-xl sm:text-2xl font-bold text-slate-400">/ 45 คะแนน</span>
+            </div>
+            <div class="mt-3 inline-flex items-center gap-2 bg-amber-500/15 border border-amber-500/30 px-3.5 py-1 rounded-full">
+              <span class="text-xs sm:text-sm font-bold text-amber-300">
+                ดีกรีความชายแทร้: <span id="result-percent">0%</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- ฉายา / ระดับที่ได้ -->
+          <div class="mb-4">
+            <div id="result-badge-icon" class="text-5xl sm:text-6xl mb-2">🏆</div>
+            <h2 id="result-rank-name" class="text-2xl sm:text-3xl font-extrabold text-white mb-1">
+              ชายแทร้ระดับตำนาน (Pure Man)
+            </h2>
+          </div>
+
+          <!-- คำทำนายบุคลิก -->
+          <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-4 sm:p-5 text-left sm:text-center max-w-xl mx-auto mb-7">
+            <p id="result-description" class="text-slate-200 text-sm sm:text-base leading-relaxed">
+              คำอธิบายผลลัพธ์...
+            </p>
+          </div>
+
+          <!-- ปุ่มแชร์ผลลัพธ์ (คัดลอกข้อความ) และปุ่มเล่นใหม่ -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button 
+              id="copy-result-btn"
+              type="button"
+              class="w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-600/20 transition cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>📋 คัดลอกผลลัพธ์ไปอวดเพื่อน</span>
+            </button>
+
+            <button 
+              id="reset-btn"
+              type="button"
+              class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl transition cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>🔄 ทำแบบทดสอบอีกครั้ง</span>
+            </button>
+          </div>
+
+          <!-- แจ้งเตือนสถานะการคัดลอก -->
+          <div id="copy-feedback" class="hidden mt-3 text-emerald-400 text-xs sm:text-sm font-semibold">
+            ✅ คัดลอกข้อความผลลัพธ์แล้ว! เอาไปกดวาง (Paste) ในแชทกลุ่ม LINE / Messenger ได้เลย
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ส่วนท้ายเว็บ -->
+  <footer class="border-t border-slate-800/80 py-6 text-center text-slate-500 text-xs px-4">
+    สร้างขึ้นเพื่อความบันเทิงและแซวกันขำๆ ในแก๊งเพื่อน • แบบทดสอบวัดระดับความเป็นชายแทร้ (15 ข้อ)
+  </footer>
+
+  <!-- ช่อง Textarea ลับสำหรับช่วยคัดลอกข้อความลง Clipboard ให้รองรับทุกเบราว์เซอร์และ iFrame -->
+  <textarea id="hidden-clipboard" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    // ข้อมูลคำถามทั้ง 15 ข้อ พร้อมตัวเลือกและคะแนนตามที่กำหนด
+    const quizData = [
+      {
+        id: 1,
+        question: "เวลาเดินเข้าเซเว่นฯ แล้วกระหายน้ำจัด สิ่งแรกที่หยิบคือ?",
+        options: [
+          { label: "ก.", text: "น้ำเปล่าขวดใหญ่ / น้ำอัดลมกระป๋องเย็นเจี๊ยบ ไม่ต้องคิดเยอะ", score: 3 },
+          { label: "ข.", text: "ชานมไข่มุก / กาแฟเย็น หวานน้อยขอหวาน 100%", score: 2 },
+          { label: "ค.", text: "น้ำผลไม้สกัดเย็น / ชาเขียวสูตรไม่มีน้ำตาล ดูแคลอรี่ก่อน 5 วิ", score: 1 }
+        ]
+      },
+      {
+        id: 2,
+        question: "ถ้าเพื่อนชวนไปกินหมูกระทะตอน 4 ทุ่ม แต่พรุ่งนี้มีเรียนหรือทำงานเช้า อาการจะเป็นยังไง?",
+        options: [
+          { label: "ก.", text: "\"ไปดิ รอไร\" กินเสร็จค่อยนอน 2 ชั่วโมง เดี๋ยวไปสู้ตายเอาข้างหน้า", score: 3 },
+          { label: "ข.", text: "ขอคิดดูก่อน ถ้ามีคนหารค่าโต๊ะหรือไปรับถึงหน้าบ้านอาจจะไป", score: 2 },
+          { label: "ค.", text: "ไม่ไหวจริงๆ พรุ่งนี้มีภารกิจสำคัญ ไว้รอบหน้าละกันเพื่อน", score: 1 }
+        ]
+      },
+      {
+        id: 3,
+        question: "เวลาถือของหนักๆ จากรถหรือจากตลาด เช่น ถุงน้ำแพ็กใหญ่หรือลังของ?",
+        options: [
+          { label: "ก.", text: "แบกทีเดียวหมดในรอบเดียว ศักดิ์ศรีค้ำคอ เดินกลับสองรอบมันเสียเวลา", score: 3 },
+          { label: "ข.", text: "แบ่งถือสองมือซ้ายขวาสมดุลกำลังดี", score: 2 },
+          { label: "ค.", text: "เรียกเพื่อนช่วย / ลากรถเข็น / ทยอยถือสบายๆ ไม่รีบ", score: 1 }
+        ]
+      },
+      {
+        id: 4,
+        question: "เวลาดูหนังดราม่าซึ้งๆ หรือคลิปหมาแมวน่าสงสาร?",
+        options: [
+          { label: "ก.", text: "นิ่งเฉย ทำหน้าเรียบๆ (แต่อาจจะแอบปาดน้ำตาตอนเผลอ)", score: 3 },
+          { label: "ข.", text: "อินตามนิดหน่อย น้ำตาซึมๆ นิดนึง", score: 2 },
+          { label: "ค.", text: "ร้องไห้เป็นวรรคเป็นเวร ทิชชู่หมดไปครึ่งกล่อง", score: 1 }
+        ]
+      },
+      {
+        id: 5,
+        question: "เรื่องสกินแคร์และดูแลตัวเองบนโต๊ะเครื่องแป้ง?",
+        options: [
+          { label: "ก.", text: "โฟมล้างหน้าหลอดเดียวจบ บางวันใช้น้ำเปล่าหรือสบู่ก้อน", score: 3 },
+          { label: "ข.", text: "คลีนซิ่ง + โฟม + มอยส์เจอไรเซอร์ + กันแดด ครบสูตรพื้นฐาน", score: 2 },
+          { label: "ค.", text: "โทนเนอร์ เอสเซนส์ เซรั่ม อายครีม มาสก์หน้า ครบทุกสเต็ปยิ่งกว่าผู้หญิง", score: 1 }
+        ]
+      },
+      {
+        id: 6,
+        question: "เวลาหลงทางตอนขับรถหรือเดินเที่ยว?",
+        options: [
+          { label: "ก.", text: "ไม่ยอมถามทางเด็ดขาด ขับวนไปเรื่อยๆ เดี๋ยวก็เจอ (GPS มีไว้ประดับ)", score: 3 },
+          { label: "ข.", text: "เปิด Google Maps ดูเงียบๆ แล้วเนียนทำเป็นรู้ทาง", score: 2 },
+          { label: "ค.", text: "ถามคนแถวนั้นทันที หรือปักหมุดให้เพื่อนนำทางเลย", score: 1 }
+        ]
+      },
+      {
+        id: 7,
+        question: "เวลาสั่งอาหารตามสั่ง แล้วแม่ค้าทำผิดหรือรอนานมาก?",
+        options: [
+          { label: "ก.", text: "นั่งรอชิลๆ คุยกับเพื่อนไปเรื่อยๆ ได้อะไรมาค่อยว่ากัน", score: 3 },
+          { label: "ข.", text: "ลุกไปถามเบาๆ ว่า \"พี่ครับ ของผมได้ยังครับ\"", score: 2 },
+          { label: "ค.", text: "หงุดหงิดในใจแต่ไม่กล้าทวง สุดท้ายกินอะไรก็ได้ที่เร็วสุด", score: 1 }
+        ]
+      },
+      {
+        id: 8,
+        question: "สไตล์การพิมพ์แชทเวลาคุยกับเพื่อนสนิท?",
+        options: [
+          { label: "ก.", text: "สั้น กระชับ ตรงประเด็น (\"เออ\", \"เค\", \"มา\", \"ถึงละ\") บางทีส่งสติกเกอร์ตัวเดียวจบ", score: 3 },
+          { label: "ข.", text: "มีพิมพ์ยาวบ้าง มีอิโมจิหรือมีมประกอบบ้างตามอารมณ์", score: 2 },
+          { label: "ค.", text: "พิมพ์ยาวเป็นเรียงความ ใส่ดีเทลครบ เว้นวรรคสวย มีคำลงท้ายน่ารักๆ", score: 1 }
+        ]
+      },
+      {
+        id: 9,
+        question: "เวลาเพื่อนล้มหน้าคว่ำหรือทำของตกเสียงดังกลางที่สาธารณะ?",
+        options: [
+          { label: "ก.", text: "หัวเราะลั่นก่อนอันดับแรก ค่อยเดินไปดูว่าเจ็บตรงไหนไหม", score: 3 },
+          { label: "ข.", text: "รีบเข้าไปช่วยเก็บของ / พยุงก่อน แล้วค่อยแซวทีหลัง", score: 2 },
+          { label: "ค.", text: "ตกใจทำอะไรไม่ถูก รีบมองซ้ายมองขวาว่าคนมองเยอะไหม", score: 1 }
+        ]
+      },
+      {
+        id: 10,
+        question: "ถ้าต้องเลือกระหว่าง “รองเท้าผ้าใบคู่โปรดที่ใส่มานาน” กับ “รองเท้าคู่ใหม่เอี่ยม”?",
+        options: [
+          { label: "ก.", text: "คู่เก่าสิ สึกยังไงก็ใส่สบาย เข้าเท้าสุดแล้ว", score: 3 },
+          { label: "ข.", text: "สลับใส่ตามโอกาส ดูความเหมาะสมกับชุด", score: 2 },
+          { label: "ค.", text: "คู่ใหม่เท่านั้น ต้องดูดีสะอาดเอี่ยมตลอดเวลา", score: 1 }
+        ]
+      },
+      {
+        id: 11,
+        question: "เวลาไปเที่ยวทะเลหรือที่ร้อนจัดๆ?",
+        options: [
+          { label: "ก.", text: "ถอดเสื้อเล่นน้ำหรือเดินตากแดดชิลๆ ไม่แคร์ผิวคล้ำ", score: 3 },
+          { label: "ข.", text: "ทากันแดดก่อนออกแดด แล้วค่อยไปลุย", score: 2 },
+          { label: "ค.", text: "ใส่เสื้อแขนยาว กางร่ม หาที่ร่มหลบแดดตลอดเวลา", score: 1 }
+        ]
+      },
+      {
+        id: 12,
+        question: "เรื่องการทำอาหารหรือชงเครื่องดื่ม?",
+        options: [
+          { label: "ก.", text: "ทอดไข่เจียว มาม่าต้มยำ และชงกาแฟซอง คือระดับเชฟมิชลิน", score: 3 },
+          { label: "ข.", text: "ทำเมนูง่ายๆ กินเองได้หลายอย่าง ไม่ถึงกับอดตาย", score: 2 },
+          { label: "ค.", text: "ทำอาหารเก่ง ชอบเข้าครัว จัดจานสวย หรือชงเครื่องดื่มสูตรเฉพาะได้", score: 1 }
+        ]
+      },
+      {
+        id: 13,
+        question: "เวลาโดนเพื่อนแกล้งหรือล้อปมด้อยในกลุ่ม?",
+        options: [
+          { label: "ก.", text: "ด่ากลับทันควันแบบไม่ไว้หน้า แล้วหัวเราะไปด้วยกัน", score: 3 },
+          { label: "ข.", text: "ยิ้มแห้งๆ แล้วหาจังหวะเอาคืนทีหลัง", score: 2 },
+          { label: "ค.", text: "เงียบไปพักนึง แล้วค่อยมาเล่าให้คนอื่นฟังทีหลัง", score: 1 }
+        ]
+      },
+      {
+        id: 14,
+        question: "เวลาเลือกซื้อของชิ้นใหญ่หรือของแพงให้ตัวเอง?",
+        options: [
+          { label: "ก.", text: "ถูกใจ คุ้มค่า ใช้ได้นาน ซื้อเลย ไม่ต้องคิดเยอะ", score: 3 },
+          { label: "ข.", text: "เปรียบเทียบราคา ดูรีวิวนิดหน่อย แล้วค่อยตัดสินใจ", score: 2 },
+          { label: "ค.", text: "วางแผนเก็บเงิน หาข้อมูลละเอียดยิบหลายวันก่อนซื้อ", score: 1 }
+        ]
+      },
+      {
+        id: 15,
+        question: "ถ้าต้องสรุปความเป็นตัวเองใน 1 คำ?",
+        options: [
+          { label: "ก.", text: "ลุย / ดิบ / ตรงไปตรงมา", score: 3 },
+          { label: "ข.", text: "ยืดหยุ่น / ชิลๆ / เข้าได้กับทุกสถานการณ์", score: 2 },
+          { label: "ค.", text: "ละมุน / ละเอียดอ่อน / ใส่ใจทุกรายละเอียด", score: 1 }
+        ]
+      }
+    ];
+
+    // เก็บสถานะคำตอบของผู้ใช้ (key = questionId, value = { optionIndex, score })
+    let userAnswers = {};
+    let latestShareText = "";
+
+    // อ้างอิง DOM Elements
+    const quizContainer = document.getElementById("quiz-container");
+    const progressText = document.getElementById("progress-text");
+    const progressBar = document.getElementById("progress-bar");
+    const submitBtn = document.getElementById("submit-btn");
+    const validationBanner = document.getElementById("validation-banner");
+    const validationMessage = document.getElementById("validation-message");
+    const resultSection = document.getElementById("result-section");
+    const resultCard = document.getElementById("result-card");
+    const playerNameInput = document.getElementById("player-name");
+    const copyResultBtn = document.getElementById("copy-result-btn");
+    const copyFeedback = document.getElementById("copy-feedback");
+    const resetBtn = document.getElementById("reset-btn");
+
+    // ฟังก์ชันสร้างการ์ดคำถามทั้งหมด 15 ข้อ
+    function renderQuestions() {
+      quizContainer.innerHTML = "";
+
+      quizData.forEach((item) => {
+        const card = document.createElement("article");
+        card.id = `question-card-${item.id}`;
+        card.className = "bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg transition-all duration-300";
+
+        // ส่วนหัวข้อคำถาม
+        const headerHtml = `
+          <div class="flex items-start gap-3.5 mb-4">
+            <span class="flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-400 font-extrabold text-sm sm:text-base flex items-center justify-center">
+              ${item.id}
+            </span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-100 leading-snug pt-0.5">
+              ${item.question}
+            </h2>
+          </div>
+        `;
+
+        // ส่วนตัวเลือก ก. ข. ค.
+        const optionsWrapper = document.createElement("div");
+        optionsWrapper.className = "space-y-2.5 pl-0 sm:pl-12";
+
+        item.options.forEach((opt, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.qid = item.id;
+          btn.dataset.optIdx = optIdx;
+          btn.className = "option-card w-full text-left p-3.5 sm:p-4 rounded-xl border border-slate-700/80 bg-slate-800/50 hover:bg-slate-800 hover:border-slate-600 text-slate-200 flex items-start gap-3 cursor-pointer";
+
+          btn.innerHTML = `
+            <span class="opt-badge flex-shrink-0 w-7 h-7 rounded-lg bg-slate-700/80 text-slate-300 font-bold text-sm flex items-center justify-center transition-colors">
+              ${opt.label}
+            </span>
+            <span class="text-sm sm:text-base leading-relaxed flex-grow">${opt.text}</span>
+            <span class="opt-check hidden flex-shrink-0 text-amber-400 font-bold text-lg">✓</span>
+          `;
+
+          btn.addEventListener("click", () => handleSelectOption(item.id, optIdx, opt.score));
+          optionsWrapper.appendChild(btn);
+        });
+
+        card.innerHTML = headerHtml;
+        card.appendChild(optionsWrapper);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    // ฟังก์ชันจัดการเมื่อผู้ใช้กดเลือกคำตอบในแต่ละข้อ
+    function handleSelectOption(questionId, optionIndex, score) {
+      userAnswers[questionId] = { optionIndex, score };
+
+      // อัปเดตสไตล์ของการ์ดคำถามข้อนั้น
+      const card = document.getElementById(`question-card-${questionId}`);
+      card.classList.remove("border-rose-500", "ring-2", "ring-rose-500/40", "animate-shake");
+      card.classList.add("border-slate-700");
+
+      const buttons = card.querySelectorAll(".option-card");
+      buttons.forEach((btn, idx) => {
+        const badge = btn.querySelector(".opt-badge");
+        const check = btn.querySelector(".opt-check");
+
+        if (idx === optionIndex) {
+          // สไตล์ปุ่มที่ถูกเลือก (สีเหลืองทอง/ส้มเด่นชัด)
+          btn.className = "option-card w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-amber-400 bg-amber-500/15 text-white flex items-start gap-3 cursor-pointer shadow-md shadow-amber-500/10";
+          badge.className = "opt-badge flex-shrink-0 w-7 h-7 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center justify-center transition-colors";
+          check.classList.remove("hidden");
+        } else {
+          // สไตล์ปุ่มที่ไม่ได้เลือก
+          btn.className = "option-card w-full text-left p-3.5 sm:p-4 rounded-xl border border-slate-700/80 bg-slate-800/40 hover:bg-slate-800 hover:border-slate-600 text-slate-300 flex items-start gap-3 cursor-pointer opacity-85 hover:opacity-100";
+          badge.className = "opt-badge flex-shrink-0 w-7 h-7 rounded-lg bg-slate-700/80 text-slate-300 font-bold text-sm flex items-center justify-center transition-colors";
+          check.classList.add("hidden");
+        }
+      });
+
+      updateProgress();
+
+      // ซ่อนแถบแจ้งเตือนถ้าเคยแสดงอยู่
+      if (!validationBanner.classList.contains("hidden")) {
+        validationBanner.classList.add("hidden");
+      }
+
+      // หากแสดงผลลัพธ์อยู่แล้ว และผู้ใช้กลับไปเปลี่ยนคำตอบ ให้อัปเดตคะแนนเรียลไทม์ด้วย
+      if (!resultSection.classList.contains("hidden") && Object.keys(userAnswers).length === quizData.length) {
+        calculateAndShowResult(false);
+      }
+    }
+
+    // ฟังก์ชันอัปเดตแถบ Progress Bar ด้านบน
+    function updateProgress() {
+      const answeredCount = Object.keys(userAnswers).length;
+      const total = quizData.length;
+      const percentage = Math.round((answeredCount / total) * 100);
+
+      progressText.textContent = `ตอบแล้ว ${answeredCount} / ${total} ข้อ`;
+      progressBar.style.width = `${percentage}%`;
+
+      if (answeredCount === total) {
+        progressText.classList.remove("text-slate-200", "border-slate-700");
+        progressText.classList.add("text-amber-300", "border-amber-500/50");
+      } else {
+        progressText.classList.add("text-slate-200", "border-slate-700");
+        progressText.classList.remove("text-amber-300", "border-amber-500/50");
+      }
+    }
+
+    // ฟังก์ชันตรวจสอบและคำนวณผลลัพธ์
+    function calculateAndShowResult(shouldScroll = true) {
+      // ตรวจสอบว่ามีข้อไหนยังไม่ได้ตอบหรือไม่
+      const unanswered = quizData.find((q) => !userAnswers[q.id]);
+
+      if (unanswered) {
+        const remaining = quizData.length - Object.keys(userAnswers).length;
+        validationMessage.textContent = `ยังตอบไม่ครบอีก ${remaining} ข้อนะเพื่อน! กำลังพาไปที่ข้อ ${unanswered.id}...`;
+        validationBanner.classList.remove("hidden");
+
+        const targetCard = document.getElementById(`question-card-${unanswered.id}`);
+        targetCard.classList.remove("border-slate-800", "border-slate-700");
+        targetCard.classList.add("border-rose-500", "ring-2", "ring-rose-500/40", "animate-shake");
+
+        // เลื่อนหน้าจออย่างนุ่มนวลไปยังข้อแรกที่ยังไม่ได้ตอบ
+        const yOffset = -85;
+        const y = targetCard.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: "smooth" });
+        return;
+      }
+
+      // คำนวณคะแนนรวม
+      let totalScore = 0;
+      Object.values(userAnswers).forEach((ans) => {
+        totalScore += ans.score;
+      });
+
+      // คำนวณเปอร์เซ็นต์ความเป็นชายแทร้ (เทียบจากเต็ม 45 คะแนน)
+      const percent = Math.round((totalScore / 45) * 100);
+
+      // แปลผลตามเกณฑ์ที่กำหนด
+      let rankIcon = "";
+      let rankName = "";
+      let rankDesc = "";
+
+      if (totalScore >= 38) {
+        rankIcon = "🏆";
+        rankName = "ชายแทร้ระดับตำนาน (Pure Man)";
+        rankDesc = "สายลุย สายตรง ตัวจริงเสียงจริง ไม่ต้องพิสูจน์อะไรมาก แค่เดินเข้ามาก็รู้เลยว่าพร้อมบวกทุกสถานการณ์ (แต่ระวังเรื่องสุขภาพกับความดื้อเงียบไว้นิดนึงนะเพื่อน!)";
+      } else if (totalScore >= 27) {
+        rankIcon = "😎";
+        rankName = "ชายแทร้สายปรับตัว (Modern Man)";
+        rankDesc = "มีความเป็นชายแทร้ชัดเจน แต่รู้จักยืดหยุ่นตามยุคสมัย ไม่ได้หัวแข็งจนเกินไป คุยง่าย เข้ากับคนได้ทุกสาย เป็นเพื่อนคู่คิดที่พึ่งพาได้";
+      } else {
+        rankIcon = "🌸";
+        rankName = "ชายแทร้ฉบับละมุนนี / สายซอฟต์ (Soft & Gentle Man)";
+        rankDesc = "ถึงคะแนนจะดูซอฟต์ๆ แต่มีความใส่ใจ ละเอียด และจริงใจในแบบของตัวเอง ใครอยู่ด้วยก็สบายใจ ไม่วุ่นวาย (แต่อย่าลืมทวงคะแนนจากเพื่อนถ้าโดนแกล้ง!)";
+      }
+
+      // ดึงชื่อผู้เล่น (ถ้าไม่กรอก ใช้ค่าเริ่มต้น)
+      const rawName = playerNameInput.value.trim();
+      const displayName = rawName ? rawName : "ผู้ท้าชิงปริศนา";
+
+      // อัปเดตข้อมูลบนการ์ดผลลัพธ์
+      document.getElementById("result-player-title").innerHTML = `ผลคะแนนของ: <span class="text-amber-300 font-bold">${escapeHtml(displayName)}</span>`;
+      document.getElementById("result-score").textContent = totalScore;
+      document.getElementById("result-percent").textContent = `${percent}%`;
+      document.getElementById("result-badge-icon").textContent = rankIcon;
+      document.getElementById("result-rank-name").textContent = rankName;
+      document.getElementById("result-description").textContent = rankDesc;
+
+      // เตรียมข้อความสำหรับปุ่มคัดลอกไปอวดเพื่อน
+      latestShareText = [
+        `🔥 ผลวัดระดับความเป็น "ชายแทร้" ฉบับเพื่อนซี้ 🔥`,
+        `👤 ชื่อ: ${displayName}`,
+        `📊 คะแนนที่ได้: ${totalScore} / 45 คะแนน (ดีกรีความแทร้ ${percent}%)`,
+        `${rankIcon} ระดับ: ${rankName}`,
+        `💬 คำทำนาย: ${rankDesc}`,
+        `---`,
+        `ไหนใครแน่จริง มาลองวัดระดับแข่งกันหน่อย!`
+      ].join("\n");
+
+      // แสดงการ์ดผลลัพธ์พร้อมแอนิเมชัน
+      copyFeedback.classList.add("hidden");
+      resultSection.classList.remove("hidden");
+      resultCard.classList.remove("animate-pop-in");
+      void resultCard.offsetWidth; // รีเซ็ตแอนิเมชัน
+      resultCard.classList.add("animate-pop-in");
+
+      if (shouldScroll) {
+        const yOffset = -75;
+        const y = resultSection.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    }
+
+    // ฟังก์ชันป้องกัน XSS สำหรับชื่อที่ผู้ใช้พิมพ์เอง
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ฟังก์ชันคัดลอกข้อความผลลัพธ์ลง Clipboard
+    function copyResultToClipboard() {
+      if (!latestShareText) return;
+
+      const hiddenTextarea = document.getElementById("hidden-clipboard");
+      hiddenTextarea.value = latestShareText;
+      hiddenTextarea.classList.remove("sr-only");
+      hiddenTextarea.select();
+      hiddenTextarea.setSelectionRange(0, 99999);
+
+      try {
+        document.execCommand("copy");
+        copyFeedback.classList.remove("hidden");
+      } catch (err) {
+        console.error("Copy failed:", err);
+      } finally {
+        hiddenTextarea.classList.add("sr-only");
+      }
+    }
+
+    // ฟังก์ชันรีเซ็ตแบบทดสอบเพื่อเล่นใหม่
+    function resetQuiz() {
+      userAnswers = {};
+      latestShareText = "";
+      resultSection.classList.add("hidden");
+      validationBanner.classList.add("hidden");
+      copyFeedback.classList.add("hidden");
+      renderQuestions();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ผูก Event Listeners
+    submitBtn.addEventListener("click", () => calculateAndShowResult(true));
+    copyResultBtn.addEventListener("click", copyResultToClipboard);
+    resetBtn.addEventListener("click", resetQuiz);
+
+    // อัปเดตชื่อในการ์ดผลลัพธ์ทันทีหากพิมพ์ชื่อเพิ่มหลังจากดูผลแล้ว
+    playerNameInput.addEventListener("input", () => {
+      if (!resultSection.classList.contains("hidden") && Object.keys(userAnswers).length === quizData.length) {
+        calculateAndShowResult(false);
+      }
+    });
+
+    // เริ่มต้นสร้างคำถามเมื่อโหลดหน้าเว็บ
+    renderQuestions();
+  </script>
+</body>
+</html>
